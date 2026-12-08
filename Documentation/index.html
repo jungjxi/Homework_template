@@ -284,7 +284,17 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 .launch a:hover { background: var(--mint); }
 .launch a:hover .n { transform: translateX(10px); }
 .launch a:hover svg { transform: translate(4px, -4px); }
-[data-video][hidden] { display: none !important; }
+.vid { grid-column: 1 / -1; margin-top: clamp(56px, 7vw, 96px); }
+.vid-h { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-top: 12px; border-top: 1.5px solid var(--fg); margin-bottom: 18px; }
+.vid-h b { font-size: clamp(24px, 2.4vw, 34px); font-weight: 800; letter-spacing: -0.035em; }
+.vid-h span { font-size: 15px; color: var(--g2); }
+.vid-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; margin: 0; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #111; cursor: pointer; }
+.vid-frame img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s var(--ease); }
+.vid-play { position: absolute; left: 50%; top: 50%; width: clamp(64px, 6vw, 96px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: var(--green); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0, 0, 0, .28); transition: transform .5s var(--ease); }
+.vid-play svg { width: 40%; height: 40%; margin-left: 6%; }
+.vid-frame:hover img { transform: scale(1.02); filter: brightness(.88); }
+.vid-frame:hover .vid-play { transform: translate(-50%, -50%) scale(1.08); }
+.vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 @media screen and (max-width: 900px) { .launch .n { grid-column: 1 / 3; } .launch b { grid-column: 3 / 12; } .launch .d { grid-column: 3 / 13; margin-top: 10px; } .launch svg { grid-row: 1; } }
 .foot { margin-top: clamp(64px, 8vw, 112px); padding: 16px 0 36px; }
 .foot .wrap { margin: 0 calc(var(--gut) + var(--rail)) 0 var(--gut); padding: 0; }
@@ -355,7 +365,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
   :root { --gut: 0px; --rail: 0px; --cg: 16px; --hl: #2f7a57; }
   html, body { background: #fff !important; }
   body { color: #111; font-size: 14px; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .rail, .compare input, .compare .knob, .compare .bar, .cmp-note, .launch { display: none !important; }
+  .rail, .compare input, .compare .knob, .compare .bar, .cmp-note, .launch, .vid { display: none !important; }
   [data-r], .chat > * { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
   .wrap { padding: 0; }
   .print-only { display: block !important; }
@@ -943,11 +953,17 @@ body.dark { --hl: #9be6bd; }
       <p class="lede"><span class="sn"><span class="ph">힘든 날엔 언제든 접속하고,</span> <span class="ph">쌓인 잔은 진짜로 만나서 정산합니다.</span></span></p>
     </div>
     <figure data-r style="--d:1"><img src="img/12-group.jpg" alt="넷이 잔을 든 단체사진" loading="lazy"><figcaption>앱에서 찍은 넷의 단체사진</figcaption></figure>
+    <div class="vid" data-r>
+      <div class="vid-h"><b>실사용 영상</b><span>넷이 각자의 방에서 같은 자리에 앉은 밤 · 2분 8초</span></div>
+      <button class="vid-frame" type="button" data-yt="DjEY-0qc4Z8" aria-label="실사용 영상 재생 (2분 8초)">
+        <img src="https://i.ytimg.com/vi/DjEY-0qc4Z8/maxresdefault.jpg" alt="" loading="lazy">
+        <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span>
+      </button>
+    </div>
     <ol class="launch">
       <li data-r><a href="https://jungjxi.github.io/Homework_template/Homework4/" target="_blank" rel="noopener"><span class="n">→</span><b>앱 실행하기</b><span class="d"><span class="sn">여기서 여는 앱은 가상 친구 모드입니다.</span><span class="sn">휴대폰으로 열면 센서로 따르고 마실 수 있습니다.</span><span class="sn">친구들과 실제로 접속하는 링크는 PDF에 수록되어 있습니다.</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-      <li data-r data-video hidden><a href="" data-video-link target="_blank" rel="noopener"><span class="n">→</span><b>실사용 영상 보기</b><span class="d"><span class="sn">넷이 각자의 방에서 같은 자리에 앉은 밤.</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
     </ol>
-    <div class="print-only print-links" style="grid-column:1 / -1"><p>웹앱 (가상 친구 모드) jungjxi.github.io/Homework_template/Homework4/</p><p data-room-link hidden></p></div>
+    <div class="print-only print-links" style="grid-column:1 / -1"><p>웹앱 (가상 친구 모드) jungjxi.github.io/Homework_template/Homework4/</p><p data-room-link hidden></p><p>실사용 영상 youtu.be/DjEY-0qc4Z8</p></div>
   </div>
   <footer class="foot"><div class="wrap g12"><span>(술)자리 Documentation</span><span>인터랙티브디자인(2) 기말과제</span><span>2026</span></div></footer>
 </section>
@@ -956,9 +972,18 @@ body.dark { --hl: #9be6bd; }
 
 <script>
 (() => {
-  // 실사용 영상 링크가 생기면 여기에 넣는다. 비어 있으면 영상 버튼은 숨겨진다.
-  const VIDEO_URL = '';
-  if (VIDEO_URL) document.querySelectorAll('[data-video]').forEach((li) => { li.hidden = false; li.querySelector('a').href = VIDEO_URL; });
+  // 실사용 영상: 누르면 그 자리에서 유튜브 플레이어를 띄운다 (누르기 전에는 썸네일만 받는다)
+  document.querySelectorAll('[data-yt]').forEach((btn) => btn.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube.com/embed/${btn.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    f.title = '(술)자리 실사용 영상';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    const box = document.createElement('div');
+    box.className = 'vid-frame';
+    box.append(f);
+    btn.replaceWith(box);
+  }));
 
   const $$ = (s) => [...document.querySelectorAll(s)];
   const root = document.documentElement;
