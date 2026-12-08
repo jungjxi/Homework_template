@@ -126,11 +126,14 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 
 /* Context: 밤 (페이지 전체가 어두워진다) */
 .night { height: 300vh; }
-.night .stage { display: flex; flex-direction: column; justify-content: center; padding: calc(64px + clamp(44px, 5.4vw, 88px)) calc(var(--gut) + var(--rail)) 64px var(--gut); }
+.night .stage { display: flex; flex-direction: column; justify-content: flex-start; padding: calc(64px + clamp(44px, 5.4vw, 88px)) calc(var(--gut) + var(--rail)) 64px var(--gut); }
+/* 가운데 정렬은 위아래 auto 여백으로: 화면이 낮아 넘쳐도 위쪽 제목을 침범하지 않는다 */
+.night .clock { margin-top: auto; }
+.night .lines { margin-bottom: auto; }
 .night .h2 { font-size: clamp(44px, 5.4vw, 88px); position: absolute; top: 40px; left: var(--gut); }
 .clock { font-size: 17px; color: var(--g2); font-variant-numeric: tabular-nums; margin-bottom: 24px; }
 .clock b { font-size: 28px; font-weight: 700; color: var(--fg); margin-right: 12px; letter-spacing: 0; }
-.lines p { font-size: clamp(28px, min(5.4vw, 7.6vh), 80px); font-weight: 800; line-height: 1.15; letter-spacing: -0.05em; color: var(--g3); transform: translateY(14px); transition: color .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); filter: blur(2px); }
+.lines p { font-size: clamp(28px, min(5.4vw, 7vh), 80px); font-weight: 800; line-height: 1.15; letter-spacing: -0.05em; color: var(--g3); transform: translateY(14px); transition: color .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); filter: blur(2px); }
 .lines p.on { color: var(--fg); transform: none; filter: none; }
 .lines p.past { color: var(--g2); transform: none; filter: none; }
 .lines p.last { margin-top: 20px; }
