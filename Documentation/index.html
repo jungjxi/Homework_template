@@ -126,11 +126,11 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 
 /* Context: 밤 (페이지 전체가 어두워진다) */
 .night { height: 300vh; }
-.night .stage { display: flex; flex-direction: column; justify-content: center; padding: 0 calc(var(--gut) + var(--rail)) 0 var(--gut); }
+.night .stage { display: flex; flex-direction: column; justify-content: center; padding: calc(64px + clamp(44px, 5.4vw, 88px)) calc(var(--gut) + var(--rail)) 64px var(--gut); }
 .night .h2 { font-size: clamp(44px, 5.4vw, 88px); position: absolute; top: 40px; left: var(--gut); }
 .clock { font-size: 17px; color: var(--g2); font-variant-numeric: tabular-nums; margin-bottom: 24px; }
 .clock b { font-size: 28px; font-weight: 700; color: var(--fg); margin-right: 12px; letter-spacing: 0; }
-.lines p { font-size: clamp(32px, 5.4vw, 80px); font-weight: 800; line-height: 1.15; letter-spacing: -0.05em; color: var(--g3); transform: translateY(14px); transition: color .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); filter: blur(2px); }
+.lines p { font-size: clamp(28px, min(5.4vw, 7.6vh), 80px); font-weight: 800; line-height: 1.15; letter-spacing: -0.05em; color: var(--g3); transform: translateY(14px); transition: color .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease); filter: blur(2px); }
 .lines p.on { color: var(--fg); transform: none; filter: none; }
 .lines p.past { color: var(--g2); transform: none; filter: none; }
 .lines p.last { margin-top: 20px; }
@@ -157,7 +157,7 @@ h1, h2, h3 { font-weight: 800; text-wrap: balance; }
 /* Concept: (술)이 줄어들고 자리만 남는다 */
 .concept { height: 280vh; --e1: 0; --e2: 0; }
 .concept .h2 { position: absolute; top: 40px; left: var(--gut); font-size: clamp(44px, 5.4vw, 88px); }
-.c-word { position: absolute; left: 0; right: var(--rail); top: calc(44% - 14% * var(--e2)); transform: translateY(-50%); text-align: center; font-size: clamp(96px, 19vw, 320px); font-weight: 800; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; }
+.c-word { position: absolute; left: 0; right: var(--rail); top: calc(44% - 14% * var(--e2)); transform: translateY(-50%); text-align: center; font-size: clamp(96px, min(19vw, 32vh), 320px); font-weight: 800; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; }
 .c-sul { display: inline-block; transform-origin: 100% 80%; transform: scale(calc(1 - .5 * var(--e1))); color: var(--csul, #111); }
 .c-body { position: absolute; left: var(--gut); right: calc(var(--gut) + var(--rail)); bottom: 13vh; align-items: end; opacity: calc(var(--e2) * 1.6 - .6); transform: translateY(calc((1 - var(--e2)) * 36px)); }
 .c-body .say { grid-column: 1 / 7; }
